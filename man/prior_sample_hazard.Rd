@@ -3,9 +3,31 @@
 \name{prior_sample_hazard}
 \alias{prior_sample_hazard}
 \alias{plot_prior_hazard}
-\title{Generate and/or plot a sample from the prior distribution of M-spline hazard curves}
+\alias{prior_sample_survival}
+\title{Generate a sample from the prior distribution of M-spline hazard or survival curves}
 \usage{
 prior_sample_hazard(
+  knots = NULL,
+  df = 10,
+  degree = 3,
+  bsmooth = TRUE,
+  coefs_mean = NULL,
+  prior_hsd = p_gamma(2, 1),
+  prior_hscale = NULL,
+  smooth_model = "exchangeable",
+  prior_loghr = NULL,
+  formula = NULL,
+  cure = NULL,
+  nonprop = NULL,
+  newdata = NULL,
+  newdata0 = NULL,
+  prior_hrsd = NULL,
+  tmin = 0,
+  tmax = 10,
+  nsim = 10
+)
+
+prior_sample_survival(
   knots = NULL,
   df = 10,
   degree = 3,
@@ -184,8 +206,9 @@ A tidy data frame containing values of the hazard at a
 sequence of times, for different draws from the prior distribution.
 }
 \description{
-Generates and/or plots the hazard curves (as functions of time)
+Generates the hazard or survival curves (as functions of time)
 implied by a prior mean for the spline coefficients (a constant
 hazard by default) and particular priors for the baseline log
-hazard and smoothness standard deviation.
+hazard and smoothness standard deviation.   An example of plotting
+the output with \pkg{ggplot2} is also provided in \code{plot_prior_hazard}.
 }

@@ -476,14 +476,15 @@ prior_sample_cure <- function(sam, nsim, xcure, prior_cure, prior_logor_cure, Xc
   sam
 }
 
-##' Generate and/or plot a sample from the prior distribution of M-spline hazard curves
+##' Generate a sample from the prior distribution of M-spline hazard or survival curves
 ##'
-##' Generates and/or plots the hazard curves (as functions of time)
+##' Generates the hazard or survival curves (as functions of time)
 ##' implied by a prior mean for the spline coefficients (a constant
 ##' hazard by default) and particular priors for the baseline log
-##' hazard and smoothness standard deviation.
+##' hazard and smoothness standard deviation.   An example of plotting
+##' the output with \pkg{ggplot2} is also provided in \code{plot_prior_hazard}.
 ##'
-##' @aliases prior_sample_hazard plot_prior_hazard
+##' @aliases prior_sample_hazard plot_prior_hazard prior_sample_survival
 ##'
 ##' @inheritParams survextrap
 ##' @inheritParams mspline_plotsetup
@@ -551,6 +552,8 @@ prior_sample_hazard <- function(knots=NULL, df=10, degree=3, bsmooth=TRUE,
   hazdf
 }
 
+##' @rdname prior_sample_hazard
+##' @export
 prior_sample_survival <- function(knots=NULL, df=10, degree=3, bsmooth=TRUE,
                                 coefs_mean = NULL,
                                 prior_hsd = p_gamma(2,1),
