@@ -32,6 +32,11 @@ Useful links:
 \author{
 \strong{Maintainer}: Christopher Jackson \email{chris.jackson@mrc-bsu.cam.ac.uk} (\href{https://orcid.org/0000-0002-6656-8913}{ORCID}) [copyright holder]
 
+Authors:
+\itemize{
+  \item Christopher Jackson \email{chris.jackson@mrc-bsu.cam.ac.uk} (\href{https://orcid.org/0000-0002-6656-8913}{ORCID}) [copyright holder]
+}
+
 Other contributors:
 \itemize{
   \item Iain Timmins (\href{https://orcid.org/0000-0002-8761-582X}{ORCID}) [contributor]

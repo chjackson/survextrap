@@ -37,9 +37,7 @@
 ##' in the waning period (thus the log hazard is indeterminate).  This
 ##' might typically happen at time 0.
 ##'
-##' @aliases psurvmspline_wane Hsurvmspline_wane hsurvmspline_wane
-##' dsurvmspline_wane qsurvmspline_wane rsurvmspline_wane
-##' rmst_survmspline_wane mean_survmspline_wane
+##' @aliases psurvmspline_wane Hsurvmspline_wane hsurvmspline_wane dsurvmspline_wane qsurvmspline_wane rsurvmspline_wane rmst_survmspline_wane mean_survmspline_wane
 ##'
 ##' @inheritParams Survmspline
 ##'

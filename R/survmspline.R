@@ -7,8 +7,7 @@
 ##' trajectory that is a piecewise-constant function of time.
 ##'
 ##'
-##' @aliases dsurvmspline psurvmspline qsurvmspline rsurvmspline
-##'   hsurvmspline Hsurvmspline mean_survmspline rmst_survmspline
+##' @aliases dsurvmspline psurvmspline qsurvmspline rsurvmspline hsurvmspline Hsurvmspline mean_survmspline rmst_survmspline
 ##'
 ##' @param x,q,t Vector of times.
 ##'

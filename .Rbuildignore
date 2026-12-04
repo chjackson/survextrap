@@ -20,3 +20,5 @@ inst/stan/survextrap.exe
 ^README\.Rmd$
 
 
+^\.positai$
+^\.claude$
