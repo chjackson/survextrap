@@ -21,11 +21,11 @@ jobs:
         config:
           - {os: macos-latest,   r: 'release'}
           - {os: windows-latest, r: 'release'}
-          - {os: ubuntu-latest,   r: 'devel', http-user-agent: 'release'}
-          - {os: ubuntu-latest,   r: 'release'}
-          - {os: ubuntu-latest,   r: 'oldrel-1'}
+          - {os: ubuntu-24.04, r: 'devel', http-user-agent: 'release'}
+          - {os: ubuntu-24.04, r: 'release'}
+          - {os: ubuntu-24.04, r: 'oldrel-1'}
           # Closer to CRAN: skip_on_cran() tests skipped, PDF manual checked, fail on NOTEs
-          - {os: ubuntu-latest,   r: 'devel', http-user-agent: 'release', cran: true}
+          - {os: ubuntu-24.04, r: 'devel', http-user-agent: 'release', cran: true}
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
