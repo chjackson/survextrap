@@ -49,9 +49,14 @@ jobs:
         if: matrix.config.cran
         run: tlmgr install inconsolata makeindex
 
+      - name: Install HTML Tidy for validating the HTML manual
+        if: matrix.config.cran
+        run: sudo apt-get update && sudo apt-get install -y tidy
+
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck
+          # V8 is used by R CMD check --as-cran to check math rendering in the HTML manual
+          extra-packages: any::rcmdcheck${{ matrix.config.cran && ' any::V8' || '' }}
           needs: check
 
       - uses: r-lib/actions/check-r-package@v2

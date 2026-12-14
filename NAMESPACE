@@ -74,6 +74,7 @@ importFrom(rstan,
   nlist,
   sampling
 )
+importFrom(rstantools,rstan_config)
 importFrom(splines2,
   iSpline,
   mSpline
