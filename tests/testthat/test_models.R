@@ -122,11 +122,15 @@ test_that("Cure model, no covariates on anything",{
     postest_test(cmod0)
 })
 
-test_that("Cure model, covariates on noncured model",{
+test_that("Cure model, covariates on noncured model and cured fraction",{
+  ## curedata was simulated with x affecting only the cure probability.
+  ## With cure=TRUE, x on the noncured hazard alone gave a bimodal posterior,
+  ## and the optimizer found different modes on different platforms.
   set.seed(1)
-  cmod1 <- survextrap(Surv(t, status) ~ x, data=curedata, cure=TRUE,
+  cmod1 <- survextrap(Surv(t, status) ~ x, data=curedata, cure=~x,
                       mspline=list(bsmooth=FALSE), fit_method="opt")
-  test_median(cmod1, "loghr", 0.3)
+  test_median(cmod1, "loghr", 0.34)
+  test_median(cmod1, "logor_cure", 0.777)
   postest_test(cmod1, newdata=ndc)
 })
 
