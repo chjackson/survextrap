@@ -13,8 +13,8 @@
     }
   };
 </script><script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
-<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Case study of using survextrap: cetuximab for head and neck cancer">
 </head>
@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">survextrap</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -69,7 +69,7 @@
 Jackson <a href="mailto:chris.jackson@mrc-bsu.cam.ac.uk" class="email">chris.jackson@mrc-bsu.cam.ac.uk</a>
 </h4>
             
-            <h4 data-toc-skip class="date">2026-01-11</h4>
+            <h4 data-toc-skip class="date">2026-12-14</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/chjackson/survextrap/blob/HEAD/vignettes/cetuximab.Rmd" class="external-link"><code>vignettes/cetuximab.Rmd</code></a></small>
       <div class="d-none name"><code>cetuximab.Rmd</code></div>
@@ -112,8 +112,8 @@ group, for use in some of the later analyses.</p>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://sjmgarnier.github.io/viridis/" class="external-link">viridis</a></span><span class="op">)</span> <span class="co"># for colour palettes</span></span>
 <span><span class="fu">survminer</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/survminer/man/ggsurvplot.html" class="external-link">ggsurvplot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/survfit.html" class="external-link">survfit</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">d</span><span class="op">)</span> <span class="op">~</span> <span class="va">treat</span>, data<span class="op">=</span><span class="va">cetux</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">xlab</a></span><span class="op">(</span><span class="st">"Years"</span><span class="op">)</span></span></code></pre></div>
-<p><img src="cetuximab_files/figure-html/packages_data.png" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<pre><code><span><span class="co">## NULL</span></span></code></pre>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">control</span> <span class="op">&lt;-</span> <span class="va">cetux</span><span class="op">[</span><span class="va">cetux</span><span class="op">$</span><span class="va">treat</span><span class="op">==</span><span class="st">"Control"</span>,<span class="op">]</span></span>
 <span><span class="va">cetuximab</span> <span class="op">&lt;-</span> <span class="va">cetux</span><span class="op">[</span><span class="va">cetux</span><span class="op">$</span><span class="va">treat</span><span class="op">==</span><span class="st">"Cetuximab"</span>,<span class="op">]</span></span></code></pre></div>
 </div>
@@ -126,7 +126,7 @@ and we want to allow hazards to change up to 20 years. The resulting
 default spline knots are saved in the <code>mspline</code> object here.
 The default knots are based on quantiles of the event times in the data
 (which is why we supply the data in this command).</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mspline</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mspline_spec.html">mspline_spec</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">d</span><span class="op">)</span> <span class="op">~</span> <span class="fl">1</span>, data<span class="op">=</span><span class="va">cetux</span>, df<span class="op">=</span><span class="fl">6</span>, add_knots<span class="op">=</span><span class="fl">20</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
@@ -158,7 +158,7 @@ normal prior for <span class="math inline">\(\eta\)</span> to the
 corresponding beliefs about survival. We use this to check that the
 lower limit of the distribution derived by <code><a href="../reference/p_meansurv.html">p_meansurv()</a></code> is
 sensible.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">prior_hscale</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/p_meansurv.html">p_meansurv</a></span><span class="op">(</span>median<span class="op">=</span><span class="fl">25</span>, upper<span class="op">=</span><span class="fl">100</span>, mspline<span class="op">=</span><span class="va">mspline</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/prior_haz_const.html">prior_haz_const</a></span><span class="op">(</span><span class="va">mspline</span>, prior_hscale <span class="op">=</span> <span class="va">prior_hscale</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##        haz   mean</span></span>
@@ -181,7 +181,7 @@ until the distribution for <span class="math inline">\(\rho\)</span>
 (the quantity <code>hr</code> returned by <code><a href="../reference/prior_haz.html">prior_haz_sd()</a></code>)
 matched our prior judgement. Note that repeated simulations will give
 slightly different results unless the seed is set.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
 <span><span class="va">prior_hsd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/priors.html">p_gamma</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">5</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/prior_haz.html">prior_haz_sd</a></span><span class="op">(</span>mspline <span class="op">=</span> <span class="va">mspline</span>,</span>
@@ -204,7 +204,7 @@ other direction, and summarises the prior for the hazard ratio implied
 by a particular normal distribution on the log scale (in the special
 format returned by <code><a href="../reference/p_hr.html">p_hr()</a></code>, or alternatively by the function
 <code><a href="../reference/priors.html">p_normal()</a></code>).</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">prior_loghr</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/p_hr.html">p_hr</a></span><span class="op">(</span>median<span class="op">=</span><span class="fl">1</span>, upper<span class="op">=</span><span class="fl">50</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/prior_hr.html">prior_hr</a></span><span class="op">(</span><span class="va">prior_loghr</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##  2.5%   50% 97.5% </span></span>
@@ -226,7 +226,7 @@ proportional, then <span class="math inline">\(\rho=1\)</span>.</p>
 <p>Here a Gamma(2,3) prior is used, which represents a judgement that
 the hazard ratio could vary about 10-fold (to an order of magnitude) at
 different points over 20 years.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
 <span><span class="va">prior_hrsd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/priors.html">p_gamma</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/prior_haz.html">prior_hr_sd</a></span><span class="op">(</span>mspline <span class="op">=</span> <span class="va">mspline</span>,                              </span>
@@ -261,7 +261,7 @@ approximates other posterior summaries. This is very useful for
 development.</p>
 <p>When we are ready to produce the “final” results, we can switch back
 to MCMC with the default number of chains and iterations.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>mc.cores <span class="op">=</span> <span class="fl">2</span><span class="op">)</span> <span class="co"># CRAN check limits to 2 cores</span></span>
 <span><span class="co"># options(mc.cores = parallel::detectCores())</span></span>
 <span><span class="va">chains</span> <span class="op">&lt;-</span> <span class="fl">4</span>; <span class="va">iter</span> <span class="op">&lt;-</span> <span class="fl">2000</span></span></code></pre></div>
@@ -291,18 +291,23 @@ years. <code>mod_con5</code> is implemented by leaving out the
 the final spline knot is set to the end of the data. All models in
 <code>survextrap</code> assume a constant hazard after the final spline
 knot.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mod_con</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survextrap.html">survextrap</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">d</span><span class="op">)</span> <span class="op">~</span> <span class="fl">1</span>, data<span class="op">=</span><span class="va">control</span>, mspline<span class="op">=</span><span class="va">mspline</span>,</span>
 <span>                      chains<span class="op">=</span><span class="va">chains</span>, iter<span class="op">=</span><span class="va">iter</span>,</span>
-<span>                      prior_hscale<span class="op">=</span><span class="va">prior_hscale</span>, prior_hsd <span class="op">=</span> <span class="va">prior_hsd</span><span class="op">)</span></span>
-<span><span class="va">mod_con5</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survextrap.html">survextrap</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">d</span><span class="op">)</span> <span class="op">~</span> <span class="fl">1</span>, data<span class="op">=</span><span class="va">control</span>, </span>
+<span>                      prior_hscale<span class="op">=</span><span class="va">prior_hscale</span>, prior_hsd <span class="op">=</span> <span class="va">prior_hsd</span><span class="op">)</span></span></code></pre></div>
+<pre><code><span><span class="co">## Warning: There were 2 divergent transitions after warmup. See</span></span>
+<span><span class="co">## https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup</span></span>
+<span><span class="co">## to find out why this is a problem and how to eliminate them.</span></span></code></pre>
+<pre><code><span><span class="co">## Warning: Examine the pairs() plot to diagnose sampling problems</span></span></code></pre>
+<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">mod_con5</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survextrap.html">survextrap</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">d</span><span class="op">)</span> <span class="op">~</span> <span class="fl">1</span>, data<span class="op">=</span><span class="va">control</span>, </span>
 <span>                       chains<span class="op">=</span><span class="va">chains</span>, iter<span class="op">=</span><span class="va">iter</span>, </span>
 <span>                       prior_hscale<span class="op">=</span><span class="va">prior_hscale</span>, prior_hsd <span class="op">=</span> <span class="va">prior_hsd</span><span class="op">)</span></span></code></pre></div>
 <p>A plot comparing the survival and hazard curves from these models is
 then built. We use the <code><a href="../reference/survival.html">survival()</a></code> and <code><a href="../reference/hazard.html">hazard()</a></code>
 functions to extract survival and hazard estimates, and combine these to
 give a dataset that can be plotted with <code><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot()</a></code>.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">surv_const</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survival.html">survival</a></span><span class="op">(</span><span class="va">mod_con5</span>, tmax<span class="op">=</span><span class="fl">20</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>model<span class="op">=</span><span class="st">"Constant hazard"</span><span class="op">)</span></span>
 <span><span class="va">surv_ipd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survival.html">survival</a></span><span class="op">(</span><span class="va">mod_con</span>, tmax<span class="op">=</span><span class="fl">20</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>model<span class="op">=</span><span class="st">"Varying hazard"</span><span class="op">)</span></span>
 <span><span class="va">surv_single</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="va">surv_const</span>, <span class="va">surv_ipd</span><span class="op">)</span></span>
@@ -325,15 +330,9 @@ give a dataset that can be plotted with <code><a href="https://ggplot2.tidyverse
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.6</span>, <span class="fl">0.8</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>col<span class="op">=</span><span class="cn">NULL</span>, fill<span class="op">=</span><span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>panel.grid.major <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span>, panel.grid.minor <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">control</span><span class="op">$</span><span class="va">years</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
-<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="va">mod_con5</span><span class="op">$</span><span class="va">mspline</span><span class="op">$</span><span class="va">iknots</span>, col<span class="op">=</span><span class="st">"gray80"</span>, lty<span class="op">=</span><span class="fl">2</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## Warning: A numeric `legend.position` argument in `theme()` was deprecated in ggplot2</span></span>
-<span><span class="co">## 3.5.0.</span></span>
-<span><span class="co">## <span style="color: #00BBBB;">ℹ</span> Please use the `legend.position.inside` argument of `theme()` instead.</span></span>
-<span><span class="co">## <span style="color: #555555;">This warning is displayed once every 8 hours.</span></span></span>
-<span><span class="co">## <span style="color: #555555;">Call `lifecycle::last_lifecycle_warnings()` to see where this warning was</span></span></span>
-<span><span class="co">## <span style="color: #555555;">generated.</span></span></span></code></pre>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">ph</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">haz_single</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x<span class="op">=</span><span class="va">t</span>, y<span class="op">=</span><span class="va">median</span>, </span>
+<span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="va">mod_con5</span><span class="op">$</span><span class="va">mspline</span><span class="op">$</span><span class="va">iknots</span>, col<span class="op">=</span><span class="st">"gray80"</span>, lty<span class="op">=</span><span class="fl">2</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">ph</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="va">haz_single</span>, <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>x<span class="op">=</span><span class="va">t</span>, y<span class="op">=</span><span class="va">median</span>, </span>
 <span>                        group<span class="op">=</span><span class="va">model</span>, col<span class="op">=</span><span class="va">model</span>, fill<span class="op">=</span><span class="va">model</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_ribbon.html" class="external-link">geom_ribbon</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>ymin<span class="op">=</span><span class="va">lower</span>, ymax<span class="op">=</span><span class="va">upper</span><span class="op">)</span>, alpha<span class="op">=</span><span class="fl">0.2</span>, colour<span class="op">=</span><span class="cn">NA</span><span class="op">)</span> <span class="op">+</span></span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_path.html" class="external-link">geom_line</a></span><span class="op">(</span>lwd<span class="op">=</span><span class="fl">1.3</span><span class="op">)</span> <span class="op">+</span> </span>
@@ -348,7 +347,7 @@ give a dataset that can be plotted with <code><a href="https://ggplot2.tidyverse
 <span><span class="fu">grid</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grid/grid.newpage.html" class="external-link">grid.newpage</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="fu">grid</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/grid/grid.draw.html" class="external-link">grid.draw</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplotGrob.html" class="external-link">ggplotGrob</a></span><span class="op">(</span><span class="va">ps</span><span class="op">)</span>, </span>
 <span>                      <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplotGrob.html" class="external-link">ggplotGrob</a></span><span class="op">(</span><span class="va">ph</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p><img src="cetuximab_files/figure-html/fig_control.png" style="display: block; margin: auto;"></p>
+<p><img src="cetuximab_files/figure-html/fig_control.png" alt="" style="display: block; margin: auto;"></p>
 <p>The plots show the posterior median and 95% credible intervals. There
 are no data between 5 and 20 years, so the extrapolation of the trial
 data over this period depends on the model assumption - either that the
@@ -366,7 +365,7 @@ spline function has an appropriate amount of complexity to describe the
 data. Therefore we use LOOIC to compare a range of models with different
 numbers of spline basis functions (set via the <code>df</code> argument
 to <code>mspline_spec</code>).</p>
-<details><div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<details><div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">dfs</span> <span class="op">&lt;-</span> <span class="fl">5</span><span class="op">:</span><span class="fl">12</span></span>
 <span><span class="va">rescomp</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span>nrow<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">dfs</span><span class="op">)</span>, ncol<span class="op">=</span><span class="fl">7</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_along</a></span><span class="op">(</span><span class="va">dfs</span><span class="op">)</span><span class="op">)</span><span class="op">{</span></span>
@@ -458,7 +457,7 @@ simpler model by setting <code>df</code> to a lower value.</p>
 the treatment effect either through proportional hazards
 (<code>mod_ph</code>) or with <code>survextrap</code>’s novel flexible
 non-proportional hazards model (<code>mod_nph</code>).</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mod_ph</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survextrap.html">survextrap</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">d</span><span class="op">)</span> <span class="op">~</span> <span class="va">treat</span>, data<span class="op">=</span><span class="va">cetux</span>, </span>
 <span>                     mspline<span class="op">=</span><span class="va">mspline</span>, </span>
 <span>                     chains<span class="op">=</span><span class="va">chains</span>, iter<span class="op">=</span><span class="va">iter</span>,</span>
@@ -468,7 +467,7 @@ non-proportional hazards model (<code>mod_nph</code>).</p>
 <span><span class="co">## https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup</span></span>
 <span><span class="co">## to find out why this is a problem and how to eliminate them.</span></span></code></pre>
 <pre><code><span><span class="co">## Warning: Examine the pairs() plot to diagnose sampling problems</span></span></code></pre>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mod_nph</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survextrap.html">survextrap</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">d</span><span class="op">)</span> <span class="op">~</span> <span class="va">treat</span>, data<span class="op">=</span><span class="va">cetux</span>, mspline<span class="op">=</span><span class="va">mspline</span>, </span>
 <span>                      chains<span class="op">=</span><span class="va">chains</span>, iter<span class="op">=</span><span class="va">iter</span>,</span>
 <span>                      nonprop <span class="op">=</span> <span class="cn">TRUE</span>,</span>
@@ -477,12 +476,12 @@ non-proportional hazards model (<code>mod_nph</code>).</p>
 <p>We also fit a model for the cetuximab treatment arm alone, to couple
 with the model <code>mod_con</code> for the control arm that we fitted
 earlier.</p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mod_cet</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survextrap.html">survextrap</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">d</span><span class="op">)</span> <span class="op">~</span> <span class="fl">1</span>, data<span class="op">=</span><span class="va">cetuximab</span>, mspline<span class="op">=</span><span class="va">mspline</span>, </span>
 <span>                      chains<span class="op">=</span><span class="va">chains</span>, iter<span class="op">=</span><span class="va">iter</span>,</span>
 <span>                      prior_hscale<span class="op">=</span><span class="va">prior_hscale</span>, prior_hsd <span class="op">=</span> <span class="va">prior_hsd</span><span class="op">)</span></span></code></pre></div>
 <p>The survival curves for these three models are now compared.</p>
-<details><div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<details><div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">surv_ph</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survival.html">survival</a></span><span class="op">(</span><span class="va">mod_ph</span>, tmax<span class="op">=</span><span class="fl">7</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>Model<span class="op">=</span><span class="st">"Proportional hazards"</span><span class="op">)</span></span>
 <span><span class="va">surv_nph</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survival.html">survival</a></span><span class="op">(</span><span class="va">mod_nph</span>, tmax<span class="op">=</span><span class="fl">7</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>Model<span class="op">=</span><span class="st">"Non-proportional hazards"</span><span class="op">)</span></span>
 <span><span class="va">surv_cet</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survival.html">survival</a></span><span class="op">(</span><span class="va">mod_cet</span>, tmax<span class="op">=</span><span class="fl">7</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
@@ -504,7 +503,7 @@ earlier.</p>
 <span>    <span class="fu"><a href="https://sjmgarnier.github.io/viridis/reference/scale_viridis.html" class="external-link">scale_color_viridis</a></span><span class="op">(</span>discrete<span class="op">=</span><span class="cn">TRUE</span><span class="op">)</span> <span class="op">+</span> </span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">cetux</span><span class="op">$</span><span class="va">years</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="va">mod_con5</span><span class="op">$</span><span class="va">mspline</span><span class="op">$</span><span class="va">iknots</span>, col<span class="op">=</span><span class="st">"gray80"</span>, lty<span class="op">=</span><span class="fl">2</span><span class="op">)</span></span></code></pre></div>
-<img src="cetuximab_files/figure-html/fig_trt.png" style="display: block; margin: auto;"></details><p>The results and goodness-of fit are compared between these three
+<img src="cetuximab_files/figure-html/fig_trt.png" alt="" style="display: block; margin: auto;"></details><p>The results and goodness-of fit are compared between these three
 models. We compare estimates of restricted mean survival for the control
 group (<code><a href="../reference/rmst.html">rmst()</a></code>), and the increase in mean survival time for
 the treated group (<code><a href="../reference/irmst.html">irmst()</a></code> ). Both of these are restricted
@@ -518,7 +517,7 @@ out <code>newdata</code> in the call to <code><a href="../reference/irmst.html">
 for models with one factor covariate with two levels, it will calculate,
 by default, the mean for the second level minus the mean for the first
 level.</p>
-<details><div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<details><div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">comp_fn</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">mod</span><span class="op">)</span><span class="op">{</span></span>
 <span>    <span class="va">rm</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rmst.html">rmst</a></span><span class="op">(</span><span class="va">mod</span>, niter<span class="op">=</span><span class="fl">1000</span>, newdata<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>treat<span class="op">=</span><span class="st">"Control"</span><span class="op">)</span>, t<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">5</span>,<span class="fl">20</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
 <span>        <span class="fu"><a href="https://dplyr.tidyverse.org/reference/rename.html" class="external-link">rename</a></span><span class="op">(</span>rm_med<span class="op">=</span><span class="st">"median"</span>, rm_lower<span class="op">=</span><span class="st">"lower"</span>, rm_upper<span class="op">=</span><span class="st">"upper"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
@@ -598,9 +597,9 @@ level.</p>
 <tr class="odd">
 <td align="left">(2c) Separate arms</td>
 <td align="right">5</td>
-<td align="left">2.88 (2.63,3.14)</td>
-<td align="left">0.53 (-0.66,4.33)</td>
-<td align="right">1163</td>
+<td align="left">2.89 (2.63,3.15)</td>
+<td align="left">0.49 (-1.05,4.13)</td>
+<td align="right">1165</td>
 </tr>
 <tr class="even">
 <td align="left">(2a) Proportional hazards</td>
@@ -619,24 +618,24 @@ level.</p>
 <tr class="even">
 <td align="left">(2c) Separate arms</td>
 <td align="right">20</td>
-<td align="left">5.11 (3.83,7.28)</td>
-<td align="left">0.53 (-0.66,4.33)</td>
-<td align="right">1163</td>
+<td align="left">5.49 (3.94,7.58)</td>
+<td align="left">0.49 (-1.05,4.13)</td>
+<td align="right">1165</td>
 </tr>
 </tbody>
 </table></details><p>There is very little difference between the fit of the three
 models.</p>
 <p>The following code formats the table in LaTeX format (for the
 paper).</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/write.table.html" class="external-link">write.table</a></span><span class="op">(</span><span class="va">trtcompf</span>, sep<span class="op">=</span><span class="st">"  &amp;  "</span>, eol<span class="op">=</span><span class="st">"\\\\\n"</span>, quote<span class="op">=</span><span class="cn">FALSE</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## model  &amp;  t  &amp;  rm  &amp;  ir  &amp;  looic\\</span></span>
 <span><span class="co">## (2a) Proportional hazards  &amp;  5  &amp;  2.89 (2.64,3.12)  &amp;  0.31 (-0.03,0.62)  &amp;  1156\\</span></span>
 <span><span class="co">## (2b) Non-proportional hazards  &amp;  5  &amp;  2.88 (2.62,3.15)  &amp;  0.31 (-0.05,0.67)  &amp;  1158\\</span></span>
-<span><span class="co">## (2c) Separate arms  &amp;  5  &amp;  2.88 (2.63,3.14)  &amp;  0.53 (-0.66,4.33)  &amp;  1163\\</span></span>
+<span><span class="co">## (2c) Separate arms  &amp;  5  &amp;  2.89 (2.63,3.15)  &amp;  0.49 (-1.05,4.13)  &amp;  1165\\</span></span>
 <span><span class="co">## (2a) Proportional hazards  &amp;  20  &amp;  4.89 (3.79,6.79)  &amp;  1.1 (-0.13,2.47)  &amp;  1156\\</span></span>
 <span><span class="co">## (2b) Non-proportional hazards  &amp;  20  &amp;  4.97 (3.8,7.03)  &amp;  1.13 (-0.47,3.04)  &amp;  1158\\</span></span>
-<span><span class="co">## (2c) Separate arms  &amp;  20  &amp;  5.11 (3.83,7.28)  &amp;  0.53 (-0.66,4.33)  &amp;  1163\\</span></span></code></pre>
+<span><span class="co">## (2c) Separate arms  &amp;  20  &amp;  5.49 (3.94,7.58)  &amp;  0.49 (-1.05,4.13)  &amp;  1165\\</span></span></code></pre>
 </div>
 </div>
 <div class="section level2">
@@ -645,7 +644,7 @@ paper).</p>
 <p>In this example, there are registry data giving counts of <span class="math inline">\(r_j\)</span> survivors to the next year out of
 <span class="math inline">\(n_j\)</span> alive at year <span class="math inline">\(j\)</span>, from from <span class="math inline">\(j=5\)</span> years onwards. This is supplied in
 the <code>survextrap</code> package as <code>cetux_seer</code>.</p>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">cetux_seer</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##   start stop   r   n   treat        haz haz_upper  haz_lower</span></span>
 <span><span class="co">## 1     5    6 325 358 Control 0.09670780 0.1325969 0.06665828</span></span>
@@ -669,7 +668,7 @@ it would be impossible to identify variations in the hazard
 <em>within</em> the period from 6 to 25 years, so using multiple knots
 inside this period would be futile.</p>
 </blockquote>
-<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mspline_seer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mspline_spec.html">mspline_spec</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">d</span><span class="op">)</span> <span class="op">~</span> <span class="fl">1</span>, data<span class="op">=</span><span class="va">cetux</span>, df<span class="op">=</span><span class="fl">6</span>, </span>
 <span>                             add_knots<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>,<span class="fl">15</span>,<span class="fl">20</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">mod_seer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survextrap.html">survextrap</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">d</span><span class="op">)</span> <span class="op">~</span> <span class="fl">1</span>, data<span class="op">=</span><span class="va">control</span>, </span>
@@ -684,7 +683,7 @@ inside this period would be futile.</p>
 <code>mod_con</code> for the trial data alone that allowed the hazard to
 change after the trial. The registry data makes the hazard
 extrapolations much more confident.</p>
-<details><div class="sourceCode" id="cb32"><pre class="downlit sourceCode r">
+<details><div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">haz_con</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/hazard.html">hazard</a></span><span class="op">(</span><span class="va">mod_con</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>Model<span class="op">=</span><span class="st">"No external data"</span><span class="op">)</span></span>
 <span><span class="va">haz_seer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/hazard.html">hazard</a></span><span class="op">(</span><span class="va">mod_seer</span>,tmax<span class="op">=</span><span class="fl">30</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
@@ -707,7 +706,7 @@ extrapolations much more confident.</p>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.4</span>, <span class="fl">0.9</span><span class="op">)</span>, </span>
 <span>          legend.background<span class="op">=</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>col<span class="op">=</span><span class="cn">NULL</span>, fill<span class="op">=</span><span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
-<img src="cetuximab_files/figure-html/fig_registry.png" style="display: block; margin: auto;"></details><div class="section level3">
+<img src="cetuximab_files/figure-html/fig_registry.png" alt="" style="display: block; margin: auto;"></details><div class="section level3">
 <h3 id="knot-selection-for-external-data">Knot selection for external data<a class="anchor" aria-label="anchor" href="#knot-selection-for-external-data"></a>
 </h3>
 <p>The hazard seems to fit the external data, even with just one knot
@@ -720,7 +719,7 @@ from these alternatives. Adding more knots is judged to be over-fitting,
 which hampers predictive ability, and fewer knots do not represent all
 hazard variations. The changes in the RMST estimates between these
 models are small though.</p>
-<details><div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
+<details><div class="sourceCode" id="cb35"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">knot_list</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>,<span class="fl">20</span><span class="op">)</span>, </span>
 <span>                  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">20</span><span class="op">)</span>,</span>
 <span>                  <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq</a></span><span class="op">(</span><span class="fl">8</span>,<span class="fl">20</span>,by<span class="op">=</span><span class="fl">2</span><span class="op">)</span><span class="op">)</span></span>
@@ -749,7 +748,7 @@ models are small though.</p>
 <span><span class="co">## https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup</span></span>
 <span><span class="co">## to find out why this is a problem and how to eliminate them.</span></span></code></pre>
 <pre><code><span><span class="co">## Warning: Examine the pairs() plot to diagnose sampling problems</span></span></code></pre>
-<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb38"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="st">"rbind"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="fu">comp_fn</span><span class="op">(</span><span class="va">mod_seer</span><span class="op">)</span><span class="op">)</span>, <span class="va">res</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>knots <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"10,15,20"</span>,</span>
 <span>                   <span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">knot_list</span>, <span class="va">paste</span>, collapse<span class="op">=</span><span class="st">","</span><span class="op">)</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
@@ -796,7 +795,7 @@ to supply a data frame that describes the background hazard at all
 times. This describes the population of the USA but matched to the trial
 patients by age, sex and calendar year, and is supplied in the
 <code>survextrap</code> package as <code>cetux_bh</code>.</p>
-<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">cetux_bh</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">##   time    hazard</span></span>
 <span><span class="co">## 1    0 0.0092656</span></span>
@@ -810,12 +809,12 @@ hazard for head and neck cancer patients. A model is fitted which
 assumes the overall hazard for the trial and registry patients is the
 sum of the background hazard (fixed from the data in
 <code>backhaz</code>) and an unknown excess hazard to be estimated.</p>
-<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mod_seer_pop</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survextrap.html">survextrap</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">d</span><span class="op">)</span> <span class="op">~</span> <span class="fl">1</span>, data<span class="op">=</span><span class="va">control</span>, mspline <span class="op">=</span> <span class="va">mspline_seer</span>,</span>
 <span>                           external<span class="op">=</span><span class="va">cetux_seer</span>, backhaz<span class="op">=</span><span class="va">cetux_bh</span>, </span>
 <span>                           chains<span class="op">=</span><span class="va">chains</span>,iter<span class="op">=</span><span class="va">iter</span>,</span>
 <span>                           prior_hscale<span class="op">=</span><span class="va">prior_hscale</span>, prior_hsd <span class="op">=</span> <span class="va">prior_hsd</span><span class="op">)</span></span></code></pre></div>
-<details><div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<details><div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">haz_seer</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/hazard.html">hazard</a></span><span class="op">(</span><span class="va">mod_seer</span>,tmax<span class="op">=</span><span class="fl">20</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>Model<span class="op">=</span><span class="st">"Without population data"</span><span class="op">)</span></span>
 <span><span class="va">haz_seer_pop</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/hazard.html">hazard</a></span><span class="op">(</span><span class="va">mod_seer_pop</span>,tmax<span class="op">=</span><span class="fl">20</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>Model<span class="op">=</span><span class="st">"With population data"</span><span class="op">)</span></span>
 <span><span class="va">haz_plot_reg_pop20</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="va">haz_seer</span>, <span class="va">haz_seer_pop</span><span class="op">)</span></span>
@@ -840,7 +839,7 @@ sum of the background hazard (fixed from the data in
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.8</span>, <span class="fl">0.9</span><span class="op">)</span>, </span>
 <span>          legend.background<span class="op">=</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>col<span class="op">=</span><span class="cn">NULL</span>, fill<span class="op">=</span><span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
-<img src="cetuximab_files/figure-html/fig_registry_pop20.png" style="display: block; margin: auto;"></details><p>Including the population data does not make much difference to the
+<img src="cetuximab_files/figure-html/fig_registry_pop20.png" alt="" style="display: block; margin: auto;"></details><p>Including the population data does not make much difference to the
 estimated hazards over 20 years after diagnosis.</p>
 <p>The benefit of the population data in this example is to inform
 extrapolations over a longer time horizon than the 25 year horizon of
@@ -850,7 +849,7 @@ specification to include two further knots at 30 and 40 years, in
 addition to the ones already placed at 10, 15 and 20 years.</p>
 <p>Two models are then fitted, to show the impact of the population
 data. The first includes the trial and registry data.</p>
-<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mspline40</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mspline_spec.html">mspline_spec</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">d</span><span class="op">)</span> <span class="op">~</span> <span class="va">treat</span>, data<span class="op">=</span><span class="va">cetux</span>, df<span class="op">=</span><span class="fl">6</span>, </span>
 <span>                          add_knots<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">15</span>, <span class="fl">20</span>, <span class="fl">30</span>, <span class="fl">40</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">mod_seer40</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survextrap.html">survextrap</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">d</span><span class="op">)</span> <span class="op">~</span> <span class="fl">1</span>, data<span class="op">=</span><span class="va">control</span>, mspline <span class="op">=</span> <span class="va">mspline40</span>,</span>
@@ -859,7 +858,7 @@ data. The first includes the trial and registry data.</p>
 <span>                         prior_hscale<span class="op">=</span><span class="va">prior_hscale</span>, prior_hsd <span class="op">=</span> <span class="va">prior_hsd</span><span class="op">)</span></span></code></pre></div>
 <p>The second includes the trial, registry and population data.
 <a id="popplot"></a></p>
-<div class="sourceCode" id="cb42"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb44"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mod_seer_pop40</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survextrap.html">survextrap</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">d</span><span class="op">)</span> <span class="op">~</span> <span class="fl">1</span>, data<span class="op">=</span><span class="va">control</span>, mspline <span class="op">=</span> <span class="va">mspline40</span>,</span>
 <span>                           external<span class="op">=</span><span class="va">cetux_seer</span>, backhaz<span class="op">=</span><span class="va">cetux_bh</span>,</span>
 <span>                           chains<span class="op">=</span><span class="va">chains</span>, iter<span class="op">=</span><span class="va">iter</span>, </span>
@@ -870,7 +869,7 @@ estimates become more precise. There is still a lot of uncertainty,
 since (through the knots at 30 and 40 years) we have allowed for the
 possibility that the excess hazard changes beyond the point (25-26
 years) where we actually have data about it.</p>
-<details><div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
+<details><div class="sourceCode" id="cb45"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">haz_seer40</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/hazard.html">hazard</a></span><span class="op">(</span><span class="va">mod_seer40</span>,tmax<span class="op">=</span><span class="fl">40</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
 <span>    <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>Model<span class="op">=</span><span class="st">"With registry data"</span><span class="op">)</span></span>
 <span><span class="va">haz_seer_pop40</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/hazard.html">hazard</a></span><span class="op">(</span><span class="va">mod_seer_pop40</span>,tmax<span class="op">=</span><span class="fl">40</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
@@ -896,7 +895,9 @@ years) where we actually have data about it.</p>
 <span>          legend.background<span class="op">=</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>col<span class="op">=</span><span class="cn">NULL</span>, fill<span class="op">=</span><span class="cn">NULL</span><span class="op">)</span> <span class="op">+</span></span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" class="external-link">geom_vline</a></span><span class="op">(</span>xintercept <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">control</span><span class="op">$</span><span class="va">years</span><span class="op">)</span><span class="op">)</span> </span></code></pre></div>
-<img src="cetuximab_files/figure-html/fig_registry_pop40.png" style="display: block; margin: auto;"></details>
+<pre><code><span><span class="co">## Warning: Removed 13 rows containing missing values or values outside the scale range</span></span>
+<span><span class="co">## (`geom_ribbon()`).</span></span></code></pre>
+<img src="cetuximab_files/figure-html/fig_registry_pop40.png" alt="" style="display: block; margin: auto;"></details>
 </div>
 <div class="section level2">
 <h2 id="mixture-cure-model">Mixture cure model<a class="anchor" aria-label="anchor" href="#mixture-cure-model"></a>
@@ -917,7 +918,7 @@ cure</em> model. This can also be used to model a decreasing
 <em>excess</em> hazard in an additive hazards model. This is simply
 specified by setting <code>cure=TRUE</code> in the call to
 <code>survextrap</code>.</p>
-<div class="sourceCode" id="cb44"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb47"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mod_cure</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survextrap.html">survextrap</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">d</span><span class="op">)</span> <span class="op">~</span> <span class="fl">1</span>, data<span class="op">=</span><span class="va">control</span>, mspline <span class="op">=</span> <span class="va">mspline40</span>,</span>
 <span>                       external<span class="op">=</span><span class="va">cetux_seer</span>, backhaz<span class="op">=</span><span class="va">cetux_bh</span>, </span>
 <span>                       cure<span class="op">=</span><span class="cn">TRUE</span>, </span>
@@ -955,7 +956,7 @@ artificial external dataset that contains the same information as our
 judgement. Here the annual population survival probability is computed
 from the hazard stored in <code>cetux_bh</code>, and stored in
 <code>pops</code>.</p>
-<div class="sourceCode" id="cb47"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb50"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cetux_bh</span> <span class="op">&lt;-</span> <span class="va">cetux_bh</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>surv1 <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Log.html" class="external-link">exp</a></span><span class="op">(</span><span class="op">-</span><span class="va">hazard</span><span class="op">*</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">pops</span> <span class="op">&lt;-</span> <span class="va">cetux_bh</span><span class="op">$</span><span class="va">surv1</span><span class="op">[</span><span class="fl">39</span><span class="op">]</span></span></code></pre></div>
@@ -963,7 +964,7 @@ from the hazard stored in <code>cetux_bh</code>, and stored in
 <code>n</code> will have a mean of <code>pops</code>, here 0.72. We then
 set <code>n</code> to control the amount of uncertainty around this
 prior guess.</p>
-<div class="sourceCode" id="cb48"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb51"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/Beta.html" class="external-link">qbeta</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.025</span>, <span class="fl">0.5</span>, <span class="fl">0.975</span><span class="op">)</span>, <span class="fl">1000</span><span class="op">*</span><span class="va">pops</span>, <span class="fl">1000</span><span class="op">*</span><span class="op">(</span><span class="fl">1</span><span class="op">-</span><span class="va">pops</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## [1] 0.6961908 0.7244400 0.7515403</span></span></code></pre>
 <p>The information in this Beta prior is equivalent to having observed
@@ -972,7 +973,7 @@ numerator and denominator <code>n</code> and <code>r</code> for survival
 between <code>start=39</code> and <code>stop=40</code> years. We use
 these to construct a dataset in the format needed by the
 <code>external</code> argument to <code>survextrap</code>.</p>
-<div class="sourceCode" id="cb50"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb53"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">data_elic</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  start<span class="op">=</span><span class="fl">39</span>, stop<span class="op">=</span><span class="fl">40</span>,</span>
 <span>  n <span class="op">=</span> <span class="fl">1000</span>, </span>
@@ -981,7 +982,7 @@ these to construct a dataset in the format needed by the
 <span><span class="op">)</span></span></code></pre></div>
 <p>This can then be joined to the registry data <code>cetux_seer</code>,
 to give an external dataset to supply to <code>survextrap</code>.</p>
-<div class="sourceCode" id="cb51"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb54"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">pop_cured</span> <span class="op">&lt;-</span> </span>
 <span>  <span class="va">cetux_seer</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">full_join</a></span><span class="op">(</span><span class="va">data_elic</span>, by <span class="op">=</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/join_by.html" class="external-link">join_by</a></span><span class="op">(</span><span class="va">start</span>, <span class="va">stop</span>, <span class="va">r</span>, <span class="va">n</span>, <span class="va">treat</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">mod_cure_elic</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survextrap.html">survextrap</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">d</span><span class="op">)</span> <span class="op">~</span> <span class="fl">1</span>, data<span class="op">=</span><span class="va">control</span>, mspline<span class="op">=</span><span class="va">mspline40</span>, </span>
@@ -994,7 +995,7 @@ population data. If we had expressed more confidence in the prior guess
 (through a bigger <code>n</code>) the posterior estimates of the hazard
 function from the model would have been pulled even closer to the
 population data. <a id="cureplot"></a>
-<details><div class="sourceCode" id="cb52"><pre class="downlit sourceCode r">
+<details><div class="sourceCode" id="cb55"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">haz_cure</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/hazard.html">hazard</a></span><span class="op">(</span><span class="va">mod_cure</span>, tmax<span class="op">=</span><span class="fl">40</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>Model<span class="op">=</span><span class="st">"Mixture cure model"</span><span class="op">)</span></span>
 <span><span class="va">haz_cure_elic</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/hazard.html">hazard</a></span><span class="op">(</span><span class="va">mod_cure_elic</span>, tmax<span class="op">=</span><span class="fl">40</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>Model<span class="op">=</span><span class="st">"Elicited survival"</span><span class="op">)</span></span>
 <span><span class="va">haz_plot_cure</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">rbind</a></span><span class="op">(</span><span class="va">haz_cure</span>, <span class="va">haz_cure_elic</span><span class="op">)</span></span>
@@ -1019,7 +1020,7 @@ population data. <a id="cureplot"></a>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/theme.html" class="external-link">theme</a></span><span class="op">(</span>legend.position <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.4</span>, <span class="fl">0.9</span><span class="op">)</span>, </span>
 <span>          legend.background<span class="op">=</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">element_blank</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> </span>
 <span>    <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/labs.html" class="external-link">labs</a></span><span class="op">(</span>col<span class="op">=</span><span class="cn">NULL</span>, fill<span class="op">=</span><span class="cn">NULL</span><span class="op">)</span> </span></code></pre></div>
-<img src="cetuximab_files/figure-html/fig_cure.png" style="display: block; margin: auto;"></details>
+<img src="cetuximab_files/figure-html/fig_cure.png" alt="" style="display: block; margin: auto;"></details>
 </div>
 <div class="section level2">
 <h2 id="table-of-mean-survival-times">Table of mean survival times<a class="anchor" aria-label="anchor" href="#table-of-mean-survival-times"></a>
@@ -1029,7 +1030,7 @@ compare restricted mean survival times, over various time horizons,
 estimated from the various models fitted to the control group data.</p>
 <p>The models are categorised by what data are included, and what
 assumptions are made about survival beyond the data.</p>
-<details><div class="sourceCode" id="cb53"><pre class="downlit sourceCode r">
+<details><div class="sourceCode" id="cb56"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ni</span> <span class="op">&lt;-</span> <span class="fl">4000</span></span>
 <span></span>
 <span><span class="va">rcon</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rmst.html">rmst</a></span><span class="op">(</span><span class="va">mod_con</span>, t<span class="op">=</span><span class="fl">5</span>, niter<span class="op">=</span><span class="va">ni</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span> </span>
@@ -1136,7 +1137,7 @@ assumptions are made about survival beyond the data.</p>
 </tbody>
 </table></details><p>The following code formats the table in LaTeX format (for the
 paper).</p>
-<div class="sourceCode" id="cb54"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb57"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/write.table.html" class="external-link">write.table</a></span><span class="op">(</span><span class="va">rs</span>, sep<span class="op">=</span><span class="st">"  &amp;  "</span>, eol<span class="op">=</span><span class="st">"\\\\\n"</span>, quote<span class="op">=</span><span class="cn">FALSE</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## modlabs  &amp;  data  &amp;  extrap  &amp;  t  &amp;  rmst\\</span></span>
 <span><span class="co">## (1a)  &amp;  Trial  &amp;  No extrapolation  &amp;  5  &amp;  2.88 (2.63, 3.14)\\</span></span>
@@ -1159,7 +1160,7 @@ model with trial and registry data, and secondly, the model with all
 three data sources (trial, registry and population, but no “cure”
 assumption). The proportional hazards model is assumed, which was
 adequate to describe the short-term data.</p>
-<div class="sourceCode" id="cb56"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb59"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mod_full_reg</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/survextrap.html">survextrap</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/survival/man/Surv.html" class="external-link">Surv</a></span><span class="op">(</span><span class="va">years</span>, <span class="va">d</span><span class="op">)</span> <span class="op">~</span> <span class="va">treat</span>, data<span class="op">=</span><span class="va">cetux</span>, mspline <span class="op">=</span> <span class="va">mspline40</span>,</span>
 <span>                           external<span class="op">=</span><span class="va">cetux_seer</span>, </span>
 <span>                           chains<span class="op">=</span><span class="va">chains</span>, iter<span class="op">=</span><span class="va">iter</span>, </span>
@@ -1183,7 +1184,7 @@ include a <code>wane_period</code> (vector defining the start and end of
 the waning period). We also supply <code>newdata</code> and
 <code>newdata0</code>, which indicate respectively what covariate values
 in the model correspond to “treated” and “control” groups.</p>
-<div class="sourceCode" id="cb57"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb60"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">nd</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>treat<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Cetuximab"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">nd0</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>treat<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Control"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">ind</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>treat<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Control"</span>,<span class="st">"Cetuximab"</span><span class="op">)</span><span class="op">)</span></span>
@@ -1276,7 +1277,7 @@ in the model correspond to “treated” and “control” groups.</p>
 </tbody>
 </table>
 <p>Table in LaTeX format (for the paper).</p>
-<div class="sourceCode" id="cb58"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb61"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/write.table.html" class="external-link">write.table</a></span><span class="op">(</span><span class="va">res_wane</span>, eol<span class="op">=</span><span class="st">"\\\\\n"</span>, sep<span class="op">=</span><span class="st">"  &amp;  "</span>, row.names <span class="op">=</span> <span class="cn">FALSE</span>, quote<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
 <pre><code><span><span class="co">## model  &amp;  rmf  &amp;  irmf  &amp;  looic\\</span></span>
 <span><span class="co">## (2d) No waning  &amp;  5.83 (5.06, 6.58)  &amp;  1.22 (-0.31, 2.91)  &amp;  \\</span></span>
@@ -1300,7 +1301,7 @@ when the effect is assumed to wane rapidly from 5 to 6 years.</p>
 </div>
 
 <div class="pkgdown-footer-right">
-  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.3.</p>
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
 </div>
 
     </footer>

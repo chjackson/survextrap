@@ -1,3 +1,12 @@
+# Version 1.0.2 (2026/12/14)
+
+* Fix a test to satisfy CRAN check.
+
+* `prior_sample_survival()` now user accessible.
+
+* `plot_survival()` no longer tries to calculate Kaplan-Meier estimates with continuous covariates.
+
+
 # Version 1.0.1 (2026/01/11)
 
 * Minor changes to links in vignettes to satisfy CRAN check.

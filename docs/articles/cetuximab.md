@@ -1,7 +1,7 @@
 ---
 title: "Case study of using survextrap: cetuximab for head and neck cancer"
 author: "Christopher Jackson <chris.jackson@mrc-bsu.cam.ac.uk>"
-date: "2026-01-11"
+date: "2026-12-14"
 output: 
   rmarkdown::html_document:
     toc: true
@@ -45,7 +45,9 @@ library(viridis) # for colour palettes
 survminer::ggsurvplot(survfit(Surv(years, d) ~ treat, data=cetux)) + xlab("Years")
 ```
 
-<img src="C:\Users\CHRISJ~1\ONEDRI~1\work\SURVEX~1\SURVEX~1\docs\articles\CETUXI~1/figure-html/packages_data.png" style="display: block; margin: auto;" />
+```
+## NULL
+```
 
 ``` r
 control <- cetux[cetux$treat=="Control",]
@@ -183,6 +185,19 @@ First we fit two models for the control group trial data: one (`mod_con`) allowi
 mod_con <- survextrap(Surv(years, d) ~ 1, data=control, mspline=mspline,
                       chains=chains, iter=iter,
                       prior_hscale=prior_hscale, prior_hsd = prior_hsd)
+```
+
+```
+## Warning: There were 2 divergent transitions after warmup. See
+## https://mc-stan.org/misc/warnings.html#divergent-transitions-after-warmup
+## to find out why this is a problem and how to eliminate them.
+```
+
+```
+## Warning: Examine the pairs() plot to diagnose sampling problems
+```
+
+``` r
 mod_con5 <- survextrap(Surv(years, d) ~ 1, data=control, 
                        chains=chains, iter=iter, 
                        prior_hscale=prior_hscale, prior_hsd = prior_hsd)
@@ -215,18 +230,7 @@ ps <- ggplot(surv_single, aes(x=t, y=median,
     theme(panel.grid.major = element_blank(), panel.grid.minor = element_blank()) +
     geom_vline(xintercept = max(control$years)) +
     geom_vline(xintercept = mod_con5$mspline$iknots, col="gray80", lty=2)
-```
 
-```
-## Warning: [1m[22mA numeric `legend.position` argument in `theme()` was deprecated in ggplot2
-## 3.5.0.
-## [36mℹ[39m Please use the `legend.position.inside` argument of `theme()` instead.
-## [90mThis warning is displayed once every 8 hours.[39m
-## [90mCall `lifecycle::last_lifecycle_warnings()` to see where this warning was[39m
-## [90mgenerated.[39m
-```
-
-``` r
 ph <- ggplot(haz_single, aes(x=t, y=median, 
                         group=model, col=model, fill=model)) + 
     geom_ribbon(aes(ymin=lower, ymax=upper), alpha=0.2, colour=NA) +
@@ -244,7 +248,7 @@ grid::grid.draw(cbind(ggplotGrob(ps),
                       ggplotGrob(ph)))
 ```
 
-<img src="C:\Users\CHRISJ~1\ONEDRI~1\work\SURVEX~1\SURVEX~1\docs\articles\CETUXI~1/figure-html/fig_control.png" style="display: block; margin: auto;" />
+<img src="C:\Users\CHRISJ~1\ONEDRI~1\work\SURVEX~1\SURVEX~1\docs\articles\CETUXI~1/figure-html/fig_control.png" alt="" style="display: block; margin: auto;" />
 
 The plots show the posterior median and 95\% credible intervals. There are no data between 5 and 20 years, so the extrapolation of the trial data over this period depends on the model assumption - either that the hazard is constant, or that the hazard will change smoothly, but with an unknown direction and extent of change.   If we allow it to change, the uncertainty is appropriately greater. 
 
@@ -361,7 +365,7 @@ ggplot(surv_trt, aes(x=t, y=median, col=Model, lty=treat)) +
     geom_vline(xintercept = mod_con5$mspline$iknots, col="gray80", lty=2)
 ```
 
-<img src="C:\Users\CHRISJ~1\ONEDRI~1\work\SURVEX~1\SURVEX~1\docs\articles\CETUXI~1/figure-html/fig_trt.png" style="display: block; margin: auto;" />
+<img src="C:\Users\CHRISJ~1\ONEDRI~1\work\SURVEX~1\SURVEX~1\docs\articles\CETUXI~1/figure-html/fig_trt.png" alt="" style="display: block; margin: auto;" />
 </details>
 
 
@@ -426,10 +430,10 @@ knitr::kable(trtcompf, col.names=c("Model","Time horizon",
 |:-----------------------------|------------:|:------------------------|:------------------------------------|-----:|
 |(2a) Proportional hazards     |            5|2.89 (2.64,3.12)         |0.31 (-0.03,0.62)                    |  1156|
 |(2b) Non-proportional hazards |            5|2.88 (2.62,3.15)         |0.31 (-0.05,0.67)                    |  1158|
-|(2c) Separate arms            |            5|2.88 (2.63,3.14)         |0.53 (-0.66,4.33)                    |  1163|
+|(2c) Separate arms            |            5|2.89 (2.63,3.15)         |0.49 (-1.05,4.13)                    |  1165|
 |(2a) Proportional hazards     |           20|4.89 (3.79,6.79)         |1.1 (-0.13,2.47)                     |  1156|
 |(2b) Non-proportional hazards |           20|4.97 (3.8,7.03)          |1.13 (-0.47,3.04)                    |  1158|
-|(2c) Separate arms            |           20|5.11 (3.83,7.28)         |0.53 (-0.66,4.33)                    |  1163|
+|(2c) Separate arms            |           20|5.49 (3.94,7.58)         |0.49 (-1.05,4.13)                    |  1165|
 </details>
 
 There is very little difference between the fit of the three models. 
@@ -444,10 +448,10 @@ write.table(trtcompf, sep="  &  ", eol="\\\\\n", quote=FALSE, row.names = FALSE)
 ## model  &  t  &  rm  &  ir  &  looic\\
 ## (2a) Proportional hazards  &  5  &  2.89 (2.64,3.12)  &  0.31 (-0.03,0.62)  &  1156\\
 ## (2b) Non-proportional hazards  &  5  &  2.88 (2.62,3.15)  &  0.31 (-0.05,0.67)  &  1158\\
-## (2c) Separate arms  &  5  &  2.88 (2.63,3.14)  &  0.53 (-0.66,4.33)  &  1163\\
+## (2c) Separate arms  &  5  &  2.89 (2.63,3.15)  &  0.49 (-1.05,4.13)  &  1165\\
 ## (2a) Proportional hazards  &  20  &  4.89 (3.79,6.79)  &  1.1 (-0.13,2.47)  &  1156\\
 ## (2b) Non-proportional hazards  &  20  &  4.97 (3.8,7.03)  &  1.13 (-0.47,3.04)  &  1158\\
-## (2c) Separate arms  &  20  &  5.11 (3.83,7.28)  &  0.53 (-0.66,4.33)  &  1163\\
+## (2c) Separate arms  &  20  &  5.49 (3.94,7.58)  &  0.49 (-1.05,4.13)  &  1165\\
 ```
 
 
@@ -523,7 +527,7 @@ ggplot(haz_plot_reg, aes(x=t, y=median, col=Model, fill=Model)) +
     labs(col=NULL, fill=NULL)
 ```
 
-<img src="C:\Users\CHRISJ~1\ONEDRI~1\work\SURVEX~1\SURVEX~1\docs\articles\CETUXI~1/figure-html/fig_registry.png" style="display: block; margin: auto;" />
+<img src="C:\Users\CHRISJ~1\ONEDRI~1\work\SURVEX~1\SURVEX~1\docs\articles\CETUXI~1/figure-html/fig_registry.png" alt="" style="display: block; margin: auto;" />
 </details>
 
 
@@ -651,7 +655,7 @@ ggplot(haz_plot_reg_pop20, aes(x=t, y=median, col=Model, fill=Model)) +
     labs(col=NULL, fill=NULL)
 ```
 
-<img src="C:\Users\CHRISJ~1\ONEDRI~1\work\SURVEX~1\SURVEX~1\docs\articles\CETUXI~1/figure-html/fig_registry_pop20.png" style="display: block; margin: auto;" />
+<img src="C:\Users\CHRISJ~1\ONEDRI~1\work\SURVEX~1\SURVEX~1\docs\articles\CETUXI~1/figure-html/fig_registry_pop20.png" alt="" style="display: block; margin: auto;" />
 </details>
 
 Including the population data does not make much difference to the estimated hazards over 20 years after diagnosis. 
@@ -712,7 +716,12 @@ ggplot(haz_plot_reg_pop, aes(x=t, y=median, col=Model, fill=Model)) +
     geom_vline(xintercept = max(control$years)) 
 ```
 
-<img src="C:\Users\CHRISJ~1\ONEDRI~1\work\SURVEX~1\SURVEX~1\docs\articles\CETUXI~1/figure-html/fig_registry_pop40.png" style="display: block; margin: auto;" />
+```
+## Warning: [1m[22mRemoved 13 rows containing missing values or values outside the scale range
+## (`geom_ribbon()`).
+```
+
+<img src="C:\Users\CHRISJ~1\ONEDRI~1\work\SURVEX~1\SURVEX~1\docs\articles\CETUXI~1/figure-html/fig_registry_pop40.png" alt="" style="display: block; margin: auto;" />
 </details>
 
 
@@ -827,7 +836,7 @@ ggplot(haz_plot_cure, aes(x=t, y=median, col=Model, fill=Model)) +
     labs(col=NULL, fill=NULL) 
 ```
 
-<img src="C:\Users\CHRISJ~1\ONEDRI~1\work\SURVEX~1\SURVEX~1\docs\articles\CETUXI~1/figure-html/fig_cure.png" style="display: block; margin: auto;" />
+<img src="C:\Users\CHRISJ~1\ONEDRI~1\work\SURVEX~1\SURVEX~1\docs\articles\CETUXI~1/figure-html/fig_cure.png" alt="" style="display: block; margin: auto;" />
 </details>
 
 # Table of mean survival times
